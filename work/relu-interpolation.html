@@ -1,0 +1,124 @@
+<section id="relu-interpolation-demo">
+  <h3>用 ReLU 折线逼近平方函数</h3>
+  <div class="viz-controls">
+    <label class="form-label">
+      等分段数 <output class="tabular-nums" id="relu-segments-count">2</output>
+      <input class="form-range" type="range" min="1" max="16" step="1" value="2" aria-label="等分段数">
+    </label>
+  </div>
+  <div class="viz-row">
+    <span><i class="curve-key" aria-hidden="true"></i>目标曲线 x²</span>
+    <span><i class="spline-key" aria-hidden="true"></i>ReLU 折线</span>
+  </div>
+  <svg class="relu-plot" role="img" aria-label="横轴 x、纵轴 y。折线经过平方曲线上的等距插值点，竖线标出一段中点处的误差。"></svg>
+  <div class="viz-row tabular-nums" aria-live="polite">
+    <span>内部折点 <output id="relu-knot-count">1</output></span>
+    <span>最大误差 <output id="relu-error-value">0.0625</output></span>
+  </div>
+</section>
+<style>
+  #relu-interpolation-demo { display: grid; gap: calc(var(--font-size-base, 14px) * .55); }
+  #relu-interpolation-demo .relu-plot { width: 100%; height: 235px; display: block; }
+  #relu-interpolation-demo .curve-key,
+  #relu-interpolation-demo .spline-key {
+    display: inline-block; width: 1.2em; margin-inline-end: .35em; vertical-align: .23em;
+    border-top: 2px solid var(--viz-series-1, var(--blue));
+  }
+  #relu-interpolation-demo .curve-key { border-top-style: dashed; }
+  #relu-interpolation-demo .spline-key { border-color: var(--viz-series-2, var(--orange)); }
+  #relu-interpolation-demo .grid { stroke: var(--border); }
+  #relu-interpolation-demo .axis { stroke: var(--muted-foreground); }
+  #relu-interpolation-demo .tick { fill: var(--muted-foreground); }
+  #relu-interpolation-demo .curve { fill: none; stroke: var(--viz-series-1, var(--blue)); stroke-width: 2; stroke-dasharray: 5 4; }
+  #relu-interpolation-demo .spline { fill: none; stroke: var(--viz-series-2, var(--orange)); stroke-width: 2.3; stroke-linejoin: round; }
+  #relu-interpolation-demo .knot { fill: var(--viz-series-2, var(--orange)); }
+  #relu-interpolation-demo .error { stroke: var(--foreground); stroke-width: 1.5; }
+</style>
+<script>
+(() => {
+  const root = document.getElementById("relu-interpolation-demo");
+  const slider = root.querySelector("input");
+  const plot = root.querySelector(".relu-plot");
+  const count = root.querySelector("#relu-segments-count");
+  const knots = root.querySelector("#relu-knot-count");
+  const error = root.querySelector("#relu-error-value");
+  const samples = Array.from({ length: 161 }, (_, index) => index / 160);
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  let segments = 2;
+  let animation;
+
+  function interpolant(x, n) {
+    const left = Math.min(Math.floor(x * n), n - 1) / n;
+    const right = left + 1 / n;
+    return (left + right) * x - left * right;
+  }
+
+  function draw(previous = segments, mix = 1) {
+    const { width, height } = plot.getBoundingClientRect();
+    if (width < 1 || height < 1) return;
+    const x = value => 38 + value * (width - 64);
+    const y = value => height - 31 - value * (height - 51);
+    const point = (a, b) => [x(a), y(b)].map(value => value.toFixed(2)).join(",");
+    const line = (a, b, c, d, style) =>
+      `<line class="${style}" x1="${a}" y1="${b}" x2="${c}" y2="${d}"/>`;
+    const label = (a, b, value) =>
+      `<text class="tick text-small" x="${a}" y="${b}" text-anchor="middle">${value}</text>`;
+    const ticks = width < 400 ? [0, .5, 1] : [0, .25, .5, .75, 1];
+    const grid = ticks.map(tick => [
+      line(x(tick), y(0), x(tick), y(1), "grid"),
+      line(x(0), y(tick), x(1), y(tick), "grid"),
+      label(x(tick), y(0) + 18, tick),
+      label(x(0) - 19, y(tick) + 4, tick)
+    ].join("")).join("");
+    const nodes = Array.from({ length: segments + 1 }, (_, index) => index / segments);
+    const oldNodes = Array.from({ length: previous + 1 }, (_, index) => index / previous);
+    const positions = mix === 1 ? nodes : [...new Set([...nodes, ...oldNodes])].sort((a, b) => a - b);
+    const displayed = position =>
+      (1 - mix) * interpolant(position, previous) + mix * interpolant(position, segments);
+    const curve = samples.map(value => point(value, value * value)).join(" ");
+    const spline = positions.map(value => point(value, displayed(value))).join(" ");
+    const dots = nodes.map(value =>
+      `<circle class="knot" cx="${x(value)}" cy="${y(displayed(value))}" r="3"/>`).join("");
+    const midpoint = (Math.floor((segments - 1) / 2) + .5) / segments;
+    const gap = line(x(midpoint), y(midpoint * midpoint), x(midpoint), y(displayed(midpoint)), "error");
+    plot.innerHTML = grid + line(x(0), y(0), x(1), y(0), "axis")
+      + line(x(0), y(0), x(0), y(1), "axis") + label(x(1) + 16, y(0) + 4, "x")
+      + label(x(0), y(1) - 8, "y")
+      + `<polyline class="curve" points="${curve}"/><polyline class="spline" points="${spline}"/>`
+      + gap + dots;
+  }
+
+  function setSegments(value, animate = false) {
+    if (!Number.isInteger(value) || value < 1 || value > 16) return;
+    const previous = segments;
+    segments = value;
+    slider.value = String(value);
+    count.textContent = String(value);
+    knots.textContent = String(value - 1);
+    error.textContent = new Intl.NumberFormat("zh-CN", { maximumSignificantDigits: 5 })
+      .format(1 / (4 * value ** 2));
+    cancelAnimationFrame(animation);
+    if (!animate || previous === value || reducedMotion.matches) {
+      draw();
+      return;
+    }
+    const started = performance.now();
+    function advance(now) {
+      const mix = Math.min(1, (now - started) / 160);
+      draw(previous, mix);
+      if (mix < 1) animation = requestAnimationFrame(advance);
+    }
+    animation = requestAnimationFrame(advance);
+  }
+
+  slider.addEventListener("input", () => setSegments(Number(slider.value), true));
+  slider.addEventListener("change", () => {
+    window.openai?.setWidgetState?.({ modelContent: { segments } })?.catch(() => {});
+  });
+  window.addEventListener("openai:set_globals", event => {
+    setSegments(event.detail?.globals?.widgetState?.modelContent?.segments);
+  });
+  setSegments(window.openai?.widgetState?.modelContent?.segments ?? segments);
+  new ResizeObserver(() => draw()).observe(plot);
+})();
+</script>
