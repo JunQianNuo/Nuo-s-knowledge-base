@@ -393,7 +393,8 @@
   },
   "savedProviderEffort": {
     "claude": "high",
-    "deepseek": "low"
+    "deepseek": "low",
+    "codex": "high"
   },
   "savedProviderServiceTier": {},
   "savedProviderPermissionMode": {
