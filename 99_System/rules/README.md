@@ -12,6 +12,7 @@
 
 - [[99_System/rules/Obsidian写作规范|Obsidian写作规范]]
 - [[99_System/rules/习题库规范|习题库规范]]
+- [[99_System/rules/手写作业PDF默认配置|手写作业 PDF 默认配置]]
 - [[99_System/rules/知识原子卡规范|知识原子卡规范]]
 - [[99_System/rules/知识库元数据规范|知识库元数据规范]]
 - [[99_System/rules/考试复习规范|考试复习规范]]
