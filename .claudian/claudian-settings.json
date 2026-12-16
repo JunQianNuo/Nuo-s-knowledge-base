@@ -6,13 +6,14 @@
   "serviceTier": "default",
   "enableAutoTitleGeneration": true,
   "titleGenerationLocale": "",
-  "titleGenerationModel": "",
+  "titleGenerationModel": "openai-codex/gpt-6.2-sol",
+  "showTabTitlesByDefault": true,
+  "chatFontScale": 100,
   "excludedTags": [],
   "mediaFolder": "",
   "systemPrompt": "",
   "sharedEnvironmentVariables": "",
   "envSnippets": [],
-  "customContextLimits": {},
   "keyboardNavigation": {
     "scrollUpKey": "w",
     "scrollDownKey": "s",
@@ -110,33 +111,79 @@
         }
       ],
       "installationMethodsByHost": {},
-      "wslDistroOverridesByHost": {},
-      "sessionEnvironmentHash": ""
+      "wslDistroOverridesByHost": {}
     },
     "codex": {
       "enabled": true,
       "safeMode": "workspace-write",
-      "cliPath": "",
       "cliPathsByHost": {
         "device-1fdd4c6e81c83971efaa7ae0c342db71bf159596da0316580524feb31605e6a5": "C:\\Users\\Nuo\\AppData\\Roaming\\npm\\codex.cmd"
       },
       "modelAliases": {},
       "visibleModels": [
         "gpt-6.2-sol",
-        "gpt-6.2-astra"
+        "gpt-6.3-astra",
+        "gpt-6-luna"
       ],
-      "enableUltraEffort": true,
       "responseStyle": "friendly",
       "responseVerbosity": "low",
       "reasoningSummary": "concise",
       "environmentVariables": "",
-      "environmentHash": "runtime-input:v1:9aa0899a345fafb588f4a2f98059834bbb4a13cf32b6c69c0c5eab0a1ac5c348",
-      "sessionEnvironmentHash": "runtime-input:v1:9e0f7108d231cadd38bfd9ad8f50c28b43895bad58cecec8680f299cbfac5316",
+      "environmentHash": "runtime-input:v1:89998bbc5268a4af88a68842431c384bde118b239b9abd03e8291c59632db283",
       "installationMethodsByHost": {
         "device-1fdd4c6e81c83971efaa7ae0c342db71bf159596da0316580524feb31605e6a5": "wsl"
       },
       "wslDistroOverridesByHost": {},
       "selectedModels": [
+        {
+          "model": "gpt-6.3-astra",
+          "displayName": "GPT-6.3 Astra",
+          "description": "Our most capable and intuitive model.",
+          "supportedReasoningEfforts": [
+            {
+              "value": "low",
+              "description": "Fast responses with lighter reasoning"
+            },
+            {
+              "value": "medium",
+              "description": "Balances speed and reasoning depth for everyday tasks"
+            },
+            {
+              "value": "high",
+              "description": "Greater reasoning depth for complex problems"
+            },
+            {
+              "value": "xhigh",
+              "description": "Extra high reasoning depth for complex problems"
+            },
+            {
+              "value": "max",
+              "description": "Maximum reasoning depth for the hardest problems"
+            },
+            {
+              "value": "ultra",
+              "description": "Maximum reasoning with automatic task delegation"
+            },
+            {
+              "value": "persistent",
+              "description": "Keep working on long-running tasks"
+            }
+          ],
+          "defaultReasoningEffort": "low",
+          "serviceTiers": [
+            {
+              "id": "priority",
+              "name": "Fast",
+              "description": "2x speed, increased usage"
+            }
+          ],
+          "defaultServiceTier": null,
+          "inputModalities": [
+            "text",
+            "image"
+          ],
+          "isDefault": false
+        },
         {
           "model": "gpt-6.2-sol",
           "displayName": "GPT-6.2 Sol",
@@ -167,7 +214,7 @@
               "description": "Maximum reasoning with automatic task delegation"
             }
           ],
-          "defaultReasoningEffort": "low",
+          "defaultReasoningEffort": "medium",
           "serviceTiers": [
             {
               "id": "priority",
@@ -183,9 +230,9 @@
           "isDefault": true
         },
         {
-          "model": "gpt-6.2-astra",
-          "displayName": "GPT-6.2 Astra",
-          "description": "Our most capable model for complex coding and professional work.",
+          "model": "gpt-6-luna",
+          "displayName": "GPT-6 Luna",
+          "description": "Fast and affordable model for easier tasks.",
           "supportedReasoningEfforts": [
             {
               "value": "low",
@@ -206,18 +253,14 @@
             {
               "value": "max",
               "description": "Maximum reasoning depth for the hardest problems"
-            },
-            {
-              "value": "ultra",
-              "description": "Maximum reasoning with automatic task delegation"
             }
           ],
-          "defaultReasoningEffort": "low",
+          "defaultReasoningEffort": "medium",
           "serviceTiers": [
             {
               "id": "priority",
               "name": "Fast",
-              "description": "2x speed, increased usage"
+              "description": "1.5x speed"
             }
           ],
           "defaultServiceTier": null,
@@ -246,22 +289,18 @@
     "pi": {
       "installationMethodsByHost": {},
       "wslDistroOverridesByHost": {},
-      "cliPath": "",
       "cliPathsByHost": {},
       "enabled": false,
       "environmentHash": "",
       "environmentVariables": "",
       "modelAliases": {},
       "preferredThinkingByModel": {},
-      "sessionEnvironmentHash": "",
       "visibleModels": [],
       "selectedModels": []
     },
     "grok": {
       "installationMethodsByHost": {},
       "wslDistroOverridesByHost": {},
-      "sessionEnvironmentHash": "",
-      "cliPath": "",
       "cliPathsByHost": {},
       "enabled": false,
       "environmentHash": "",
@@ -370,41 +409,44 @@
       "wslDistroOverridesByHost": {}
     },
     "antigravity": {
-      "cliPath": "",
       "cliPathsByHost": {},
       "enabled": false,
       "environmentHash": "",
       "environmentVariables": "",
+      "installationMethodsByHost": {},
       "modelAliases": {},
       "preferredReasoningByModel": {},
-      "sessionStoreHash": "",
       "visibleModels": [],
+      "wslDistroOverridesByHost": {},
       "selectedModelsByHost": {}
     }
   },
   "settingsProvider": "claude",
   "lastSelectedChatModel": {
     "providerId": "codex",
-    "model": "openai-codex/gpt-6.2-sol"
+    "model": "openai-codex/gpt-6.3-astra"
   },
   "inlineEditModel": null,
   "savedProviderModel": {
-    "claude": "opus"
+    "claude": "opus",
+    "codex": "openai-codex/gpt-6.2-sol"
   },
   "savedProviderEffort": {
     "claude": "high",
     "deepseek": "low",
     "codex": "high"
   },
-  "savedProviderServiceTier": {},
+  "savedProviderServiceTier": {
+    "codex": "default"
+  },
   "savedProviderPermissionMode": {
     "claude": "yolo",
     "codex": "yolo"
   },
-  "pendingProviderSessionInvalidations": {},
-  "enableAutoScroll": true,
-  "showMessageTimestamps": false,
+  "autoScrollMode": "prompt",
+  "enableFlavorTexts": true,
   "deferMathRenderingDuringStreaming": true,
+  "enableWidgets": true,
   "pluginRenderedFenceLanguages": [],
   "expandFileEditsByDefault": false,
   "chatViewPlacement": "right-sidebar",
@@ -413,10 +455,12 @@
   "enableDualPane": true,
   "dualPaneSide": "right",
   "restoreTabsOnStartup": true,
+  "allowPluginAPIActions": false,
   "skillsSynced": false,
   "sessionManagerOrganization": "linked-content",
   "sessionManagerSort": "last-updated",
   "sessionAutoArchiveAfter": "off",
+  "sessionAutoArchiveProjectSessions": false,
   "pinnedLinkedContentPaths": [],
   "hiddenCommands": [],
   "thinkingBudget": "medium",
