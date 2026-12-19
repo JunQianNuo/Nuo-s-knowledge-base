@@ -410,38 +410,137 @@
     },
     "antigravity": {
       "cliPathsByHost": {},
-      "enabled": false,
-      "environmentHash": "",
+      "enabled": true,
+      "environmentHash": "runtime-input:v1:0926790469e13af2269d2ed8cef86949c0908776b9ce019f58d588cae4c53fe5",
       "environmentVariables": "",
       "installationMethodsByHost": {},
       "modelAliases": {},
       "preferredReasoningByModel": {},
-      "visibleModels": [],
+      "visibleModels": [
+        "gemini-helium",
+        "gemini-4-hydrogen",
+        "gemini-4-neon",
+        "gemini-4-carbon"
+      ],
       "wslDistroOverridesByHost": {},
-      "selectedModelsByHost": {}
+      "selectedModelsByHost": {
+        "device-1fdd4c6e81c83971efaa7ae0c342db71bf159596da0316580524feb31605e6a5": {
+          "defaultModelId": "gemini-4-neon",
+          "models": [
+            {
+              "displayName": "Gemini Neon",
+              "rawId": "gemini-4-neon",
+              "reasoningEfforts": [
+                {
+                  "label": "Low",
+                  "value": "low"
+                },
+                {
+                  "label": "Medium",
+                  "value": "medium"
+                },
+                {
+                  "label": "High",
+                  "value": "high"
+                },
+                {
+                  "label": "Extra",
+                  "value": "xhigh"
+                }
+              ]
+            },
+            {
+              "displayName": "Gemini Carbon",
+              "rawId": "gemini-4-carbon",
+              "reasoningEfforts": [
+                {
+                  "label": "Low",
+                  "value": "low"
+                },
+                {
+                  "label": "Medium",
+                  "value": "medium"
+                },
+                {
+                  "label": "High",
+                  "value": "high"
+                }
+              ]
+            },
+            {
+              "displayName": "Gemini Helium",
+              "rawId": "gemini-helium",
+              "reasoningEfforts": [
+                {
+                  "label": "Low",
+                  "value": "low"
+                },
+                {
+                  "label": "Medium",
+                  "value": "medium"
+                },
+                {
+                  "label": "High",
+                  "value": "high"
+                },
+                {
+                  "label": "Extra",
+                  "value": "xhigh"
+                }
+              ]
+            },
+            {
+              "displayName": "Gemini Hydrogen",
+              "rawId": "gemini-4-hydrogen",
+              "reasoningEfforts": [
+                {
+                  "label": "Low",
+                  "value": "low"
+                },
+                {
+                  "label": "Medium",
+                  "value": "medium"
+                },
+                {
+                  "label": "High",
+                  "value": "high"
+                },
+                {
+                  "label": "Extra",
+                  "value": "xhigh"
+                }
+              ]
+            }
+          ],
+          "refreshedAt": 1797683501520
+        }
+      }
     }
   },
   "settingsProvider": "claude",
   "lastSelectedChatModel": {
-    "providerId": "codex",
-    "model": "openai-codex/gpt-6.3-astra"
+    "providerId": "antigravity",
+    "model": "antigravity/gemini-helium"
   },
   "inlineEditModel": null,
   "savedProviderModel": {
     "claude": "opus",
-    "codex": "openai-codex/gpt-6.2-sol"
+    "codex": "openai-codex/gpt-6.2-sol",
+    "antigravity": "antigravity/gemini-helium"
   },
   "savedProviderEffort": {
     "claude": "high",
     "deepseek": "low",
-    "codex": "high"
+    "codex": "high",
+    "antigravity": "high"
   },
   "savedProviderServiceTier": {
     "codex": "default"
   },
   "savedProviderPermissionMode": {
     "claude": "yolo",
-    "codex": "yolo"
+    "codex": "yolo",
+    "antigravity": "yolo"
   },
   "autoScrollMode": "prompt",
   "enableFlavorTexts": true,
