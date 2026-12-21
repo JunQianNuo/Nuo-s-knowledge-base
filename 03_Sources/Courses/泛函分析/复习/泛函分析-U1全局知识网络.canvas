@@ -1,0 +1,919 @@
+{
+  "nodes": [
+    {
+      "id": "zone-fd",
+      "type": "group",
+      "label": "① 有限维性、范数等价与子空间开性",
+      "x": 30,
+      "y": 265,
+      "width": 720,
+      "height": 865
+    },
+    {
+      "id": "zone-core",
+      "type": "group",
+      "label": "② 核心空间结构与拓扑性质（完备 · 闭性 · 列紧 · 稠密 · 可分）",
+      "x": 800,
+      "y": 265,
+      "width": 940,
+      "height": 865
+    },
+    {
+      "id": "zone-examples",
+      "type": "group",
+      "label": "③ 常见数列空间与函数空间实例（包含链 · 完备性 · 逐坐标收敛反例）",
+      "x": 30,
+      "y": 1200,
+      "width": 1710,
+      "height": 800
+    },
+    {
+      "id": "zone-hilbert",
+      "type": "group",
+      "label": "④ Hilbert 空间、正交投影、标准正交基与经典不等式",
+      "x": 1800,
+      "y": 265,
+      "width": 1360,
+      "height": 1735
+    },
+    {
+      "id": "F",
+      "type": "text",
+      "text": "泛函分析",
+      "x": 1260,
+      "y": 24,
+      "width": 204,
+      "height": 66
+    },
+    {
+      "id": "U2",
+      "type": "text",
+      "text": "U2 线性算子",
+      "x": 800,
+      "y": 130,
+      "width": 194,
+      "height": 64
+    },
+    {
+      "id": "U1",
+      "type": "text",
+      "text": "U1 空间与性质",
+      "x": 1230,
+      "y": 126,
+      "width": 264,
+      "height": 70
+    },
+    {
+      "id": "U3",
+      "type": "text",
+      "text": "U3 泛函与对偶",
+      "x": 1680,
+      "y": 130,
+      "width": 209,
+      "height": 64
+    },
+    {
+      "id": "U4",
+      "type": "text",
+      "text": "U4 方程求解",
+      "x": 1950,
+      "y": 130,
+      "width": 194,
+      "height": 64
+    },
+    {
+      "id": "SUB",
+      "type": "text",
+      "text": "🔵 线性子空间与开性",
+      "x": 65,
+      "y": 330,
+      "width": 239,
+      "height": 70,
+      "color": "5"
+    },
+    {
+      "id": "OP",
+      "type": "text",
+      "text": "🔵 开集取决于环境空间",
+      "x": 485,
+      "y": 330,
+      "width": 249,
+      "height": 70,
+      "color": "5"
+    },
+    {
+      "id": "FD",
+      "type": "text",
+      "text": "🟢 有限维性",
+      "x": 285,
+      "y": 505,
+      "width": 199,
+      "height": 72,
+      "color": "4"
+    },
+    {
+      "id": "NEQ",
+      "type": "text",
+      "text": "🔵 范数等价：\n相差固定双向控制常数",
+      "x": 260,
+      "y": 735,
+      "width": 249,
+      "height": 82,
+      "color": "5"
+    },
+    {
+      "id": "FCONV",
+      "type": "text",
+      "text": "🔵 逐坐标收敛 ⇔ 范数收敛",
+      "x": 65,
+      "y": 1015,
+      "width": 269,
+      "height": 72,
+      "color": "5"
+    },
+    {
+      "id": "HBOUND",
+      "type": "text",
+      "text": "🔵 Hilbert 性不一定保持",
+      "x": 460,
+      "y": 1015,
+      "width": 259,
+      "height": 72,
+      "color": "5"
+    },
+    {
+      "id": "C",
+      "type": "text",
+      "text": "🟢 Cauchy 序列与完备性",
+      "x": 845,
+      "y": 340,
+      "width": 259,
+      "height": 72,
+      "color": "4"
+    },
+    {
+      "id": "S",
+      "type": "text",
+      "text": "🟢 赋范线性空间与\nBanach 空间",
+      "x": 1410,
+      "y": 335,
+      "width": 264,
+      "height": 82,
+      "color": "4"
+    },
+    {
+      "id": "K",
+      "type": "text",
+      "text": "🟢 有界性与列紧性",
+      "x": 860,
+      "y": 670,
+      "width": 229,
+      "height": 72,
+      "color": "4"
+    },
+    {
+      "id": "CL",
+      "type": "text",
+      "text": "🟢 闭性与完备性",
+      "x": 1430,
+      "y": 730,
+      "width": 219,
+      "height": 72,
+      "color": "4"
+    },
+    {
+      "id": "SEP",
+      "type": "text",
+      "text": "🟢 可分性",
+      "x": 880,
+      "y": 1010,
+      "width": 189,
+      "height": 72,
+      "color": "4"
+    },
+    {
+      "id": "DENS",
+      "type": "text",
+      "text": "🔵 稠密性：\n子集可逼近 X 中任一点",
+      "x": 1405,
+      "y": 1002,
+      "width": 279,
+      "height": 84,
+      "color": "5"
+    },
+    {
+      "id": "SEQS",
+      "type": "text",
+      "text": "🟢 常见数列空间与包含关系\n（实例判别）",
+      "x": 85,
+      "y": 1285,
+      "width": 294,
+      "height": 84,
+      "color": "4"
+    },
+    {
+      "id": "ALLSEQ",
+      "type": "text",
+      "text": "🔵 ℓ¹ ⊊ ℓ² ⊊ c₀ ⊊ c ⊊ ℓ∞",
+      "x": 555,
+      "y": 1290,
+      "width": 284,
+      "height": 72,
+      "color": "5"
+    },
+    {
+      "id": "SEQBAN",
+      "type": "text",
+      "text": "🔵 五类数列空间均为\nBanach 空间",
+      "x": 1015,
+      "y": 1285,
+      "width": 269,
+      "height": 82,
+      "color": "5"
+    },
+    {
+      "id": "INC12",
+      "type": "text",
+      "text": "🟢 ℓ¹ 真包含于 ℓ²",
+      "x": 585,
+      "y": 1575,
+      "width": 219,
+      "height": 72,
+      "color": "4"
+    },
+    {
+      "id": "INC0",
+      "type": "text",
+      "text": "🟢 c₀ ⊂ c ⊂ ℓ∞",
+      "x": 585,
+      "y": 1875,
+      "width": 219,
+      "height": 72,
+      "color": "4"
+    },
+    {
+      "id": "PWISE",
+      "type": "text",
+      "text": "🟢 无穷维数列空间中逐坐标收敛\n未必保证范数收敛",
+      "x": 75,
+      "y": 1865,
+      "width": 304,
+      "height": 84,
+      "color": "4"
+    },
+    {
+      "id": "FUNSP",
+      "type": "text",
+      "text": "🔵 函数空间实例",
+      "x": 1455,
+      "y": 1290,
+      "width": 229,
+      "height": 72,
+      "color": "5"
+    },
+    {
+      "id": "FUNINC",
+      "type": "text",
+      "text": "🟢 [0,1] 上 L² 真包含于 L¹",
+      "x": 1225,
+      "y": 1575,
+      "width": 269,
+      "height": 72,
+      "color": "4"
+    },
+    {
+      "id": "FNL2",
+      "type": "text",
+      "text": "🔵 L² 是 Hilbert 空间",
+      "x": 1470,
+      "y": 1875,
+      "width": 239,
+      "height": 72,
+      "color": "5"
+    },
+    {
+      "id": "H",
+      "type": "text",
+      "text": "🟢 Hilbert 空间",
+      "x": 1895,
+      "y": 340,
+      "width": 219,
+      "height": 72,
+      "color": "4"
+    },
+    {
+      "id": "I",
+      "type": "text",
+      "text": "🔵 内积 → 范数 → 距离",
+      "x": 2465,
+      "y": 340,
+      "width": 254,
+      "height": 72,
+      "color": "5"
+    },
+    {
+      "id": "HM",
+      "type": "text",
+      "text": "🔵 闭线性子空间亦为\nHilbert 空间",
+      "x": 1880,
+      "y": 540,
+      "width": 249,
+      "height": 82,
+      "color": "5"
+    },
+    {
+      "id": "SCHWARZ",
+      "type": "text",
+      "text": "🟢 内积形式\nCauchy–Schwarz 不等式",
+      "x": 2865,
+      "y": 540,
+      "width": 264,
+      "height": 82,
+      "color": "4"
+    },
+    {
+      "id": "PROJ",
+      "type": "text",
+      "text": "🟢 正交投影定理",
+      "x": 1895,
+      "y": 745,
+      "width": 219,
+      "height": 72,
+      "color": "4"
+    },
+    {
+      "id": "ORTH",
+      "type": "text",
+      "text": "🔵 正交与标准正交系",
+      "x": 2470,
+      "y": 745,
+      "width": 244,
+      "height": 72,
+      "color": "5"
+    },
+    {
+      "id": "BESSEL",
+      "type": "text",
+      "text": "🟢 Bessel 不等式",
+      "x": 2890,
+      "y": 965,
+      "width": 219,
+      "height": 72,
+      "color": "4"
+    },
+    {
+      "id": "ORREM",
+      "type": "text",
+      "text": "🟢 投影与正交性",
+      "x": 2100,
+      "y": 965,
+      "width": 219,
+      "height": 72,
+      "color": "4"
+    },
+    {
+      "id": "ORSUM",
+      "type": "text",
+      "text": "🟢 H=M⊕M⊥",
+      "x": 2110,
+      "y": 1175,
+      "width": 199,
+      "height": 72,
+      "color": "4"
+    },
+    {
+      "id": "DCOMP",
+      "type": "text",
+      "text": "🔵 二次正交补等于闭包 M",
+      "x": 2070,
+      "y": 1385,
+      "width": 279,
+      "height": 72,
+      "color": "5"
+    },
+    {
+      "id": "DORTH",
+      "type": "text",
+      "text": "🔵 M 稠密 ⇔ M⊥={0}",
+      "x": 2085,
+      "y": 1595,
+      "width": 254,
+      "height": 72,
+      "color": "5"
+    },
+    {
+      "id": "ORBAS",
+      "type": "text",
+      "text": "🔵 标准正交基",
+      "x": 2490,
+      "y": 1595,
+      "width": 209,
+      "height": 72,
+      "color": "5"
+    },
+    {
+      "id": "FOUR",
+      "type": "text",
+      "text": "🔵 Fourier 正交展开",
+      "x": 2095,
+      "y": 1875,
+      "width": 239,
+      "height": 72,
+      "color": "5"
+    },
+    {
+      "id": "PARS",
+      "type": "text",
+      "text": "🟢 Parseval 等式",
+      "x": 2770,
+      "y": 1875,
+      "width": 219,
+      "height": 72,
+      "color": "4"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "fromNode": "F",
+      "fromSide": "bottom",
+      "toNode": "U1",
+      "toSide": "top",
+      "label": "学习框架"
+    },
+    {
+      "id": "e2",
+      "fromNode": "F",
+      "fromSide": "left",
+      "toNode": "U2",
+      "toSide": "top",
+      "label": "学习框架"
+    },
+    {
+      "id": "e3",
+      "fromNode": "F",
+      "fromSide": "right",
+      "toNode": "U3",
+      "toSide": "top",
+      "label": "学习框架"
+    },
+    {
+      "id": "e4",
+      "fromNode": "F",
+      "fromSide": "right",
+      "toNode": "U4",
+      "toSide": "top",
+      "label": "学习框架"
+    },
+    {
+      "id": "e5",
+      "fromNode": "U1",
+      "fromSide": "bottom",
+      "toNode": "S",
+      "toSide": "top"
+    },
+    {
+      "id": "e8",
+      "fromNode": "U1",
+      "fromSide": "right",
+      "toNode": "I",
+      "toSide": "top"
+    },
+    {
+      "id": "e29",
+      "fromNode": "U1",
+      "fromSide": "bottom",
+      "toNode": "C",
+      "toSide": "top"
+    },
+    {
+      "id": "e31",
+      "fromNode": "U1",
+      "fromSide": "bottom",
+      "toNode": "K",
+      "toSide": "top"
+    },
+    {
+      "id": "e33",
+      "fromNode": "U1",
+      "fromSide": "left",
+      "toNode": "SUB",
+      "toSide": "top"
+    },
+    {
+      "id": "e35",
+      "fromNode": "U1",
+      "fromSide": "left",
+      "toNode": "FD",
+      "toSide": "top"
+    },
+    {
+      "id": "e39",
+      "fromNode": "U1",
+      "fromSide": "left",
+      "toNode": "SEQS",
+      "toSide": "left"
+    },
+    {
+      "id": "e40",
+      "fromNode": "U1",
+      "fromSide": "bottom",
+      "toNode": "FUNSP",
+      "toSide": "top"
+    },
+    {
+      "id": "e58",
+      "fromNode": "U1",
+      "fromSide": "bottom",
+      "toNode": "DENS",
+      "toSide": "top"
+    },
+    {
+      "id": "e6",
+      "fromNode": "S",
+      "fromSide": "top",
+      "toNode": "U3",
+      "toSide": "bottom",
+      "label": "取连续对偶"
+    },
+    {
+      "id": "e7",
+      "fromNode": "S",
+      "fromSide": "right",
+      "toNode": "H",
+      "toSide": "left",
+      "label": "🟢 Banach 的原范数可由内积诱导"
+    },
+    {
+      "id": "e9",
+      "fromNode": "I",
+      "fromSide": "left",
+      "toNode": "H",
+      "toSide": "right",
+      "label": "🔵 完备且满足平行四边形恒等式"
+    },
+    {
+      "id": "e10",
+      "fromNode": "I",
+      "fromSide": "bottom",
+      "toNode": "ORTH",
+      "toSide": "top",
+      "label": "🔵 内积为零"
+    },
+    {
+      "id": "e11",
+      "fromNode": "H",
+      "fromSide": "bottom",
+      "toNode": "HM",
+      "toSide": "top",
+      "label": "🔵 闭线性子空间继承内积且完备"
+    },
+    {
+      "id": "e12",
+      "fromNode": "HM",
+      "fromSide": "bottom",
+      "toNode": "PROJ",
+      "toSide": "top",
+      "label": "🟢 最近点问题的定理名称（提示后回忆）"
+    },
+    {
+      "id": "e13",
+      "fromNode": "PROJ",
+      "fromSide": "bottom",
+      "toNode": "ORREM",
+      "toSide": "top",
+      "label": "🟢 投影余项与 M 正交"
+    },
+    {
+      "id": "e14",
+      "fromNode": "ORTH",
+      "fromSide": "bottom",
+      "toNode": "ORREM",
+      "toSide": "top",
+      "label": "🔵 对 M 中每个向量正交"
+    },
+    {
+      "id": "e15",
+      "fromNode": "ORREM",
+      "fromSide": "bottom",
+      "toNode": "ORSUM",
+      "toSide": "top",
+      "label": "🟢 提示下正确恢复空间的正交直和"
+    },
+    {
+      "id": "e16",
+      "fromNode": "CL",
+      "fromSide": "right",
+      "toNode": "PROJ",
+      "toSide": "left",
+      "label": "🔵 闭性保证最近点存在于子空间（用户主动追问）"
+    },
+    {
+      "id": "e17",
+      "fromNode": "ORSUM",
+      "fromSide": "bottom",
+      "toNode": "DCOMP",
+      "toSide": "top",
+      "label": "🟡 用户正确方向联想到等价；🔵 集合相等，闭时去掉闭包"
+    },
+    {
+      "id": "e18",
+      "fromNode": "DCOMP",
+      "fromSide": "bottom",
+      "toNode": "DORTH",
+      "toSide": "top",
+      "label": "🔵 二次正交补判据"
+    },
+    {
+      "id": "e19",
+      "fromNode": "DENS",
+      "fromSide": "right",
+      "toNode": "DORTH",
+      "toSide": "left",
+      "label": "🔵 Hilbert 空间的线性子空间"
+    },
+    {
+      "id": "e20",
+      "fromNode": "ORTH",
+      "fromSide": "bottom",
+      "toNode": "ORBAS",
+      "toSide": "top",
+      "label": "🔵 额外满足闭线性张成为 H"
+    },
+    {
+      "id": "e21",
+      "fromNode": "DORTH",
+      "fromSide": "right",
+      "toNode": "ORBAS",
+      "toSide": "left",
+      "label": "🔵 正交基完全性判据"
+    },
+    {
+      "id": "e22",
+      "fromNode": "ORBAS",
+      "fromSide": "bottom",
+      "toNode": "PARS",
+      "toSide": "top",
+      "label": "🟢 用户正确恢复平方和相等"
+    },
+    {
+      "id": "e23",
+      "fromNode": "ORBAS",
+      "fromSide": "bottom",
+      "toNode": "FOUR",
+      "toSide": "top",
+      "label": "🔵 范数收敛的向量重构"
+    },
+    {
+      "id": "e24",
+      "fromNode": "PROJ",
+      "fromSide": "bottom",
+      "toNode": "FOUR",
+      "toSide": "left",
+      "label": "🔵 有限部分和是有限张成空间上的正交投影"
+    },
+    {
+      "id": "e25",
+      "fromNode": "ORTH",
+      "fromSide": "right",
+      "toNode": "BESSEL",
+      "toSide": "top",
+      "label": "🟢 用户正确判断坐标平方和不超过范数平方"
+    },
+    {
+      "id": "e26",
+      "fromNode": "BESSEL",
+      "fromSide": "bottom",
+      "toNode": "PARS",
+      "toSide": "top",
+      "label": "🔵 完全标准正交系，对所有 x 取等号"
+    },
+    {
+      "id": "e27",
+      "fromNode": "BESSEL",
+      "fromSide": "top",
+      "toNode": "SCHWARZ",
+      "toSide": "bottom",
+      "label": "🔵 取单个单位向量；🟢 恢复名称"
+    },
+    {
+      "id": "e28",
+      "fromNode": "SCHWARZ",
+      "fromSide": "top",
+      "toNode": "I",
+      "toSide": "right",
+      "label": "🟢 用于证明三角不等式，支撑内积诱导范数"
+    },
+    {
+      "id": "e30",
+      "fromNode": "C",
+      "fromSide": "right",
+      "toNode": "S",
+      "toSide": "left",
+      "label": "🟢 所有 Cauchy 列在 X 内收敛（赋范空间）"
+    },
+    {
+      "id": "e32",
+      "fromNode": "K",
+      "fromSide": "top",
+      "toNode": "C",
+      "toSide": "bottom",
+      "label": "🔵 区分输入序列与收敛对象；列紧不等于完备",
+      "toEnd": "none",
+      "color": "6"
+    },
+    {
+      "id": "e34",
+      "fromNode": "SUB",
+      "fromSide": "right",
+      "toNode": "OP",
+      "toSide": "left",
+      "label": "🔵 在 X 中开当且仅当 M=X"
+    },
+    {
+      "id": "e38",
+      "fromNode": "S",
+      "fromSide": "bottom",
+      "toNode": "CL",
+      "toSide": "top",
+      "label": "🟢 X 完备且 M 闭 ⇒ M 完备"
+    },
+    {
+      "id": "e59",
+      "fromNode": "DENS",
+      "fromSide": "left",
+      "toNode": "SEP",
+      "toSide": "right",
+      "label": "🟢 可数且稠密的子集存在（ℚ 证明 ℝ 可分）"
+    },
+    {
+      "id": "e60",
+      "fromNode": "K",
+      "fromSide": "bottom",
+      "toNode": "SEP",
+      "toSide": "top",
+      "label": "🔵 列紧 ⇒ 完全有界 ⇒ 可分；逆向不自动成立"
+    },
+    {
+      "id": "e61",
+      "fromNode": "K",
+      "fromSide": "right",
+      "toNode": "CL",
+      "toSide": "left",
+      "label": "🟢 充分条件：环境完备时完全有界等价列紧；非闭不自列紧"
+    },
+    {
+      "id": "e36",
+      "fromNode": "FD",
+      "fromSide": "right",
+      "toNode": "S",
+      "toSide": "bottom",
+      "label": "🟢 有界序列抽取收敛子列；🟢 提示下正确拆分三角不等式；🔵 再由 Cauchy 条件推出整列收敛"
+    },
+    {
+      "id": "e37",
+      "fromNode": "FD",
+      "fromSide": "bottom",
+      "toNode": "CL",
+      "toSide": "bottom",
+      "label": "🟢 有限维子空间完备 ⇒ 在任意赋范环境中闭"
+    },
+    {
+      "id": "e52",
+      "fromNode": "FD",
+      "fromSide": "left",
+      "toNode": "FCONV",
+      "toSide": "top",
+      "label": "🟢 用户在固定五维最大范数例中自主纠偏；🔵 任意有限维范数均成立"
+    },
+    {
+      "id": "e53",
+      "fromNode": "FD",
+      "fromSide": "bottom",
+      "toNode": "NEQ",
+      "toSide": "top",
+      "label": "🔵 有限维空间上任意两个范数等价"
+    },
+    {
+      "id": "e54",
+      "fromNode": "NEQ",
+      "fromSide": "bottom",
+      "toNode": "FCONV",
+      "toSide": "top",
+      "label": "🔵 诱导相同的收敛性"
+    },
+    {
+      "id": "e55",
+      "fromNode": "NEQ",
+      "fromSide": "right",
+      "toNode": "S",
+      "toSide": "bottom",
+      "label": "🟢 用户正确判断 Banach 性保持；🔵 等价范数保持完备性"
+    },
+    {
+      "id": "e56",
+      "fromNode": "NEQ",
+      "fromSide": "bottom",
+      "toNode": "HBOUND",
+      "toSide": "top",
+      "label": "🔵 仍须检验新范数的平行四边形恒等式"
+    },
+    {
+      "id": "e41",
+      "fromNode": "FUNSP",
+      "fromSide": "bottom",
+      "toNode": "FNL2",
+      "toSide": "top",
+      "label": "🟢 回忆 L² 范数；🔵 内积由积分定义"
+    },
+    {
+      "id": "e42",
+      "fromNode": "FNL2",
+      "fromSide": "right",
+      "toNode": "H",
+      "toSide": "bottom"
+    },
+    {
+      "id": "e43",
+      "fromNode": "FUNSP",
+      "fromSide": "bottom",
+      "toNode": "FUNINC",
+      "toSide": "top",
+      "label": "🟢 用户正确指出 L² 条件更严格（有限区间）"
+    },
+    {
+      "id": "e44",
+      "fromNode": "INC12",
+      "fromSide": "right",
+      "toNode": "FUNINC",
+      "toSide": "left",
+      "label": "🔵 区分有限测度积分与无限计数测度求和",
+      "toEnd": "none",
+      "color": "6"
+    },
+    {
+      "id": "e45",
+      "fromNode": "SEQS",
+      "fromSide": "bottom",
+      "toNode": "INC12",
+      "toSide": "left",
+      "label": "🟢 提示后正确完成有限首项与尾部比较；🔵 (1/n) 为严格包含反例"
+    },
+    {
+      "id": "e46",
+      "fromNode": "SEQS",
+      "fromSide": "bottom",
+      "toNode": "INC0",
+      "toSide": "left",
+      "label": "🟢 正确排列局部关系"
+    },
+    {
+      "id": "e47",
+      "fromNode": "INC12",
+      "fromSide": "bottom",
+      "toNode": "INC0",
+      "toSide": "top",
+      "label": "🟢 提示后正确指出 ℓ² 条件更严格；🔵 平方可和 ⇒ 坐标趋零"
+    },
+    {
+      "id": "e48",
+      "fromNode": "SEQS",
+      "fromSide": "right",
+      "toNode": "ALLSEQ",
+      "toSide": "left",
+      "label": "🔵 汇总严格包含链"
+    },
+    {
+      "id": "e49",
+      "fromNode": "ALLSEQ",
+      "fromSide": "right",
+      "toNode": "SEQBAN",
+      "toSide": "left",
+      "label": "🔵 各自通常范数下均完备"
+    },
+    {
+      "id": "e50",
+      "fromNode": "SEQBAN",
+      "fromSide": "top",
+      "toNode": "C",
+      "toSide": "bottom",
+      "label": "🟢 正确判断常数列族的空间极限；🔵 区分逐元素性质与空间性质"
+    },
+    {
+      "id": "e51",
+      "fromNode": "SEQS",
+      "fromSide": "bottom",
+      "toNode": "PWISE",
+      "toSide": "top",
+      "label": "🟢 用户正确计算截断列的上确界误差恒为 1"
+    },
+    {
+      "id": "e57",
+      "fromNode": "SEQBAN",
+      "fromSide": "top",
+      "toNode": "CL",
+      "toSide": "bottom",
+      "label": "🔵 由 ℓ∞ 完备及 c₀ 闭性证明；🟡 极限向量与坐标符号待巩固"
+    }
+  ]
+}
