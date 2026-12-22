@@ -1,0 +1,62 @@
+/* 1. 修复 Obsidian 1.13+ 默认连线隐身，并把纯黑箭头改成柔和灰蓝 */
+.workspace-leaf-content[data-type="canvas"] .canvas-edges path.canvas-display-path {
+  stroke-width: 2.4px !important;
+}
+.workspace-leaf-content[data-type="canvas"] .canvas-edges > g:not([class*="mod-canvas-color"]) path.canvas-display-path {
+  stroke: #94a3b8 !important;
+  stroke-opacity: 0.9 !important;
+}
+.workspace-leaf-content[data-type="canvas"] .canvas-edges > g:not([class*="mod-canvas-color"]) polygon.canvas-path-end {
+  fill: #64748b !important;
+  stroke: #64748b !important;
+}
+/* 选中/悬停连线高亮 */
+.workspace-leaf-content[data-type="canvas"] .canvas-edges .is-focused path.canvas-display-path {
+  stroke: var(--interactive-accent) !important;
+  stroke-width: 3.5px !important;
+}
+
+/* 2. 连线标签做成白底胶囊，不再像飘散的灰尘 */
+.canvas-path-label {
+  font-size: 12px !important;
+  max-width: 170px !important;
+  line-height: 1.35 !important;
+  padding: 3px 8px !important;
+  white-space: normal !important;
+  word-break: break-word;
+  background: rgba(255, 255, 255, 0.94) !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08) !important;
+  color: #334155 !important;
+}
+.theme-dark .canvas-path-label {
+  background: rgba(30, 41, 59, 0.94) !important;
+  border-color: #475569 !important;
+  color: #e2e8f0 !important;
+}
+
+/* 3. 节点卡片加圆角和柔和投影，摆脱纸片感 */
+.canvas-node:not(.is-group) .canvas-node-container {
+  border-radius: 12px !important;
+  border-width: 1.5px !important;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08) !important;
+}
+
+/* 4. 分组框和分区标题强化层级 */
+.canvas-node.is-group .canvas-node-container {
+  border-radius: 16px !important;
+  border-style: dashed !important;
+  border-width: 1.5px !important;
+  border-color: rgba(100, 116, 139, 0.35) !important;
+  background-color: rgba(248, 250, 252, 0.55) !important;
+}
+.canvas-group-label {
+  font-weight: 700 !important;
+  font-size: 15px !important;
+  padding: 4px 12px !important;
+  border-radius: 8px !important;
+  background: rgba(255, 255, 255, 0.9) !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #1e293b !important;
+}

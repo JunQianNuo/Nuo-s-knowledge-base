@@ -415,7 +415,9 @@
       "environmentVariables": "",
       "installationMethodsByHost": {},
       "modelAliases": {},
-      "preferredReasoningByModel": {},
+      "preferredReasoningByModel": {
+        "gemini-helium": "medium"
+      },
       "visibleModels": [
         "gemini-helium",
         "gemini-4-hydrogen",
@@ -512,7 +514,7 @@
               ]
             }
           ],
-          "refreshedAt": 1797683501520
+          "refreshedAt": 1797863492719
         }
       }
     }
@@ -532,7 +534,7 @@
     "claude": "high",
     "deepseek": "low",
     "codex": "high",
-    "antigravity": "high"
+    "antigravity": "medium"
   },
   "savedProviderServiceTier": {
     "codex": "default"

@@ -1,5 +1,8 @@
 {
   "cssTheme": "AnuPpuccin",
   "accentColor": "#6a9590",
-  "showRibbon": true
+  "showRibbon": true,
+  "enabledCssSnippets": [
+    "canvas-label-fix"
+  ]
 }
