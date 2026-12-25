@@ -1,0 +1,20 @@
+[
+  {
+    "question": "【结课串讲 · 板书 p.2】分离变量法通用模板：有限区间非齐次波动方程与四类非齐次边界条件。\n\n设\n$$\n\\begin{cases}\nu_{tt}=a^2u_{xx}+f(x,t), & 0<x<L,\\ t>0,\\\\\nu(x,0)=\\varphi(x),\\quad u_t(x,0)=\\psi(x), & 0<x<L,\n\\end{cases}\n$$\n并分别搭配以下四类非齐次边界条件：\n1. D–D：$u(0,t)=h_1(t),\\ u(L,t)=h_2(t)$；\n2. N–D：$u_x(0,t)=h_1(t),\\ u(L,t)=h_2(t)$；\n3. D–N：$u(0,t)=h_1(t),\\ u_x(L,t)=h_2(t)$；\n4. N–N：$u_x(0,t)=h_1(t),\\ u_x(L,t)=h_2(t)$。\n\n请写出通用的边界齐次化提升函数形式（线性/二次）、拆分步骤，以及四类齐次边界对应的空间特征谱。",
+    "question_type": "short_answer",
+    "correct_answer": "D–D/N–D/D–N 可用线性提升 $w(x,t)=A(t)x+B(t)$，N–N 需用二次提升 $w(x,t)=A(t)x^2+B(t)x$；四类特征谱见解析。",
+    "explanation": "1. **边界齐次化（提升函数 $w$）**：\n- D–D、N–D、D–N 三类：设 $w(x,t)=A(t)x+B(t)$，代入边界解出 $A(t),B(t)$。\n- N–N 类（两端均给导数）：线性函数导数为常数，无法同时匹配不同的 $h_1(t),h_2(t)$，故设二次函数 $w(x,t)=A(t)x^2+B(t)x$。\n\n2. **线性拆分**：令 $v=u-w$，则 $v$ 满足齐次边界条件，方程变为 $v_{tt}=a^2v_{xx}+\\tilde f$，其中 $\\tilde f=f-w_{tt}+a^2w_{xx}$，初值变为 $\\tilde\\varphi=\\varphi-w(x,0)$、$\\tilde\\psi=\\psi-w_t(x,0)$。再把 $v$ 拆为两子问题相加：\n- 子问题 A（齐次方程 + 非齐次初值）：$v^{(1)}_{tt}=a^2v^{(1)}_{xx}$，初值 $\\tilde\\varphi,\\tilde\\psi$，齐次边界；\n- 子问题 B（非齐次方程 + 零初值）：$v^{(2)}_{tt}=a^2v^{(2)}_{xx}+\\tilde f$，零初值，齐次边界。\n\n3. **四类齐次端点谱**（对 $-X''=\\lambda X,\\ \\lambda=k^2$）：\n- **D–D**：$k_n=\\dfrac{n\\pi}{L}$，$X_n=\\sin(k_nx)$，$n\\ge 1$；\n- **D–N**：$k_n=\\dfrac{(n+1/2)\\pi}{L}$，$X_n=\\sin(k_nx)$，$n\\ge 0$；\n- **N–D**：$k_n=\\dfrac{(n+1/2)\\pi}{L}$，$X_n=\\cos(k_nx)$，$n\\ge 0$；\n- **N–N**：$k_n=\\dfrac{n\\pi}{L}$，$X_n=\\cos(k_nx)$，$n\\ge 0$（注意包含 $n=0$ 零模态，需单独求解 $T_0''=\\tilde f_0(t)$）。\n\n来源：《数理方程结课串讲.pdf》第 2 页。"
+  },
+  {
+    "question": "【结课串讲 · 板书 p.3】重复延迟结构的 Laplace 逆变换：\n\n设 $\\mathcal L^{-1}\\{f(s)\\}=F(t)$（$t\\ge 0$），求\n$$\n\\mathcal L^{-1}\\!\\left\\{\\frac{1}{1-e^{-s}}f(s)\\right\\}.\n$$",
+    "question_type": "short_answer",
+    "correct_answer": "$$\\sum_{n=0}^{\\infty}H(t-n)F(t-n),$$其中 $H$ 为单位阶跃函数。",
+    "explanation": "在 $\\operatorname{Re}s>0$ 区域内有 $|e^{-s}|<1$，使用几何级数展开：\n$$\n\\frac{1}{1-e^{-s}}=\\sum_{n=0}^{\\infty}e^{-ns}.\n$$\n于是\n$$\n\\frac{1}{1-e^{-s}}f(s)=\\sum_{n=0}^{\\infty}e^{-ns}f(s).\n$$\n逐项应用延迟（原函数移位）定理 $\\mathcal L^{-1}\\{e^{-ns}f(s)\\}=H(t-n)F(t-n)$，即得\n$$\n\\mathcal L^{-1}\\!\\left\\{\\frac{1}{1-e^{-s}}f(s)\\right\\}=\\sum_{n=0}^{\\infty}H(t-n)F(t-n).\n$$\n对于任意固定的 $t>0$，只有满足 $0\\le n<t$ 的有限项非零。\n\n来源：《数理方程结课串讲.pdf》第 3 页。"
+  },
+  {
+    "question": "【结课串讲 · 板书 p.3】含指数位移的简单分式 Laplace 逆变换：\n\n以 $t$ 为原变量，$x$ 为参数，设 $x<L$，求\n$$\n\\mathcal L^{-1}\\!\\left\\{\\frac{e^{\\frac{s}{2}(x-L)}}{s+1}\\right\\}.\n$$",
+    "question_type": "short_answer",
+    "correct_answer": "$$H\\!\\left(t-\\frac{L-x}{2}\\right)\\exp\\!\\left[-\\left(t-\\frac{L-x}{2}\\right)\\right].$$",
+    "explanation": "记延迟量 $a=\\dfrac{L-x}{2}$。因为 $x<L$，所以 $a>0$，原式可写为\n$$\n\\frac{e^{-as}}{s+1}.\n$$\n\n**方法一（查表 + 移位定理）**：由 $\\mathcal L^{-1}\\{\\frac{1}{s+1}\\}=e^{-t}$ 及移位定理，得\n$$\n\\mathcal L^{-1}\\!\\left\\{\\frac{e^{-as}}{s+1}\\right\\}=H(t-a)e^{-(t-a)}=H\\!\\left(t-\\frac{L-x}{2}\\right)e^{-t+\\frac{L-x}{2}}.\n$$\n\n**方法二（留数/展开定理）**：被积函数为 $\\dfrac{e^{s(t-a)}}{s+1}$，唯一单极点为 $s=-1$。\n- 当 $t-a>0$ 时向左半平面闭合围线，留数为 $e^{-(t-a)}$；\n- 当 $t-a<0$ 时向右半平面闭合围线，围线内无极点，结果为 $0$。\n\n两种方法结果一致。\n\n来源：《数理方程结课串讲.pdf》第 3 页。"
+  }
+]
